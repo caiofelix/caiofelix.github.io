@@ -377,32 +377,20 @@ header {
     color: var(--gray);
 }
 
-.contact-form .form-group {
-    margin-bottom: 20px;
-}
-
-.contact-form input,
-.contact-form textarea {
+.contact-form {
+    position: relative;
+    padding-bottom: 56.25%;
+    display: block;
     width: 100%;
-    padding: 15px;
-    border: 2px solid var(--light-gray);
-    border-radius: 10px;
-    font-size: 1rem;
-    transition: var(--transition);
-    background: white;
-    color: var(--secondary);
+    overflow: hidden;
 }
 
-.contact-form input:focus,
-.contact-form textarea:focus {
-    border-color: var(--primary);
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(0, 90, 158, 0.1);
-}
-
-.contact-form textarea {
-    height: 150px;
-    resize: vertical;
+.contact-form iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
 }
 
 /* Footer */
