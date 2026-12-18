@@ -1,65 +1,31 @@
 import { defineConfig } from 'vite';
-import { resolve, extname } from 'node:path';
-import { readdirSync, statSync, readFileSync, writeFileSync } from 'node:fs';
-import { gzipSync, brotliCompressSync, constants as zlibConstants } from 'node:zlib';
-
-const COMPRESSIBLE_EXTS = new Set([
-  '.html',
-  '.css',
-  '.js',
-  '.mjs',
-  '.json',
-  '.wasm',
-  '.svg',
-  '.webmanifest',
-]);
-
-/**
- * Built-in post-build plugin that pre-compresses static assets (.gz and .br)
- * at maximum quality so Nginx (`gzip_static on;`) serves them with zero CPU overhead.
- */
-function precompressForNginxPlugin() {
-  function walk(dir) {
-    for (const entry of readdirSync(dir)) {
-      const fullPath = resolve(dir, entry);
-      const st = statSync(fullPath);
-      if (st.isDirectory()) {
-        walk(fullPath);
-      } else if (COMPRESSIBLE_EXTS.has(extname(entry)) && st.size >= 256) {
-        const raw = readFileSync(fullPath);
-        const gz = gzipSync(raw, { level: zlibConstants.Z_BEST_COMPRESSION });
-        if (gz.length < raw.length) {
-          writeFileSync(`${fullPath}.gz`, gz);
-        }
-        const br = brotliCompressSync(raw, {
-          params: {
-            [zlibConstants.BROTLI_PARAM_QUALITY]: zlibConstants.BROTLI_MAX_QUALITY,
-          },
-        });
-        if (br.length < raw.length) {
-          writeFileSync(`${fullPath}.br`, br);
-        }
-      }
-    }
-  }
-
-  return {
-    name: 'precompress-for-nginx',
-    apply: 'build',
-    closeBundle() {
-      const outDir = resolve(import.meta.dirname, 'dist');
-      walk(outDir);
-    },
-  };
-}
+import { resolve } from 'node:path';
+import htmlMinifier from 'vite-plugin-html-minifier';
 
 export default defineConfig({
   appType: 'mpa',
-  plugins: [precompressForNginxPlugin()],
+  plugins: [
+    htmlMinifier({
+      minify: {
+        collapseWhitespace: true,
+        conservativeCollapse: true,
+        removeComments: true,
+        removeRedundantAttributes: true,
+        removeScriptTypeAttributes: true,
+        removeStyleLinkTypeAttributes: true,
+        useShortDoctype: true,
+        minifyCSS: true,
+        minifyJS: true,
+      },
+    }),
+  ],
   build: {
     outDir: 'dist',
     emptyOutDir: true,
     target: 'es2022',
+    minify: 'esbuild',
+    cssMinify: 'esbuild',
+    sourcemap: false,
     assetsInlineLimit: 4096,
     chunkSizeWarningLimit: 600,
     rollupOptions: {
@@ -69,15 +35,11 @@ export default defineConfig({
       },
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules/three')) {
-            return 'three';
-          }
+          if (id.includes('node_modules/three')) return 'three';
         },
       },
     },
   },
-  server: {
-    port: 5173,
-    strictPort: false,
-  },
+  server: { port: 5173, strictPort: false },
 });
+
