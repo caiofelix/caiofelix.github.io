@@ -11,9 +11,6 @@
     "blog": "node scripts/build-blog.mjs",
     "projects": "node scripts/fetch-projects.mjs"
   },
-  "dependencies": {
-    "three": "^0.170.0"
-  },
   "devDependencies": {
     "vite": "^6.2.0",
     "vite-plugin-html-minifier": "^1.0.5"
