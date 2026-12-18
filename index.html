@@ -1,202 +1,313 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página inicial de Caio Félix">
+    <meta name="theme-color" content="#181216">
     <title>Caio Félix</title>
-    <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
-    <link rel="manifest" href="favicon/site.webmanifest">
-    <link rel="mask-icon" href="favicon/safari-pinned-tab.svg" color="#5bbad5">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="style.css" rel="stylesheet" type="text/css">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
+    <link rel="shortcut icon" href="favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="favicon/site.webmanifest" />
+
+    <!-- Local Fonts Preload -->
+    <link rel="preload" href="fonts/fira-code-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/fira-code-symbols2.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" type="text/css" href="style.css">
 </head>
+
 <body>
-    <!-- Scroll Progress -->
-    <div class="scroll-progress" id="scrollProgress"></div>
+    <main class="container">
+        <!-- Left Container: Golden Boy GIF + Datetime + Random Quote -->
+        <section class="left-container">
+            <div class="gif">
+                <video id="golden-video" width="426" height="240" autoplay loop muted playsinline preload="auto" aria-label="Golden Boy mastering C++">
+                    <source src="golden.webm" type="video/webm">
+                    <source src="golden.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div id="current-datetime"></div>
+            <blockquote id="random-quote" class="quote-box" aria-live="polite">
+                <p id="quote-text" class="quote-text"></p>
+                <footer class="quote-meta">
+                    <span id="quote-song"></span> · <span id="quote-artist" class="quote-artist"></span>
+                </footer>
+            </blockquote>
+        </section>
 
-    <!-- Header -->
-    <header id="header">
-        <div class="container">
-            <nav class="navbar">
-                <a href="#" class="logo">caiofelix.com</a>
-                <div class="menu-toggle" id="menuToggle">
-                    <i class="fas fa-bars"></i>
+        <!-- Right Container: Search Box + Tree Directory -->
+        <section class="right-container">
+            <!-- Minimalist Search Prompt -->
+            <div class="head">
+                <form id="search-form" class="search-form" role="search">
+                    <label for="search-input" class="prompt-prefix">&gt; </label>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        class="search-input" 
+                        placeholder="pesquisar..." 
+                        autocomplete="off" 
+                        autocorrect="off" 
+                        autocapitalize="off" 
+                        spellcheck="false" 
+                        autofocus 
+                        aria-label="Pesquisar na Web"
+                    />
+                </form>
+            </div>
+
+            <!-- Linux `tree` Directory Structure -->
+            <div class="tree-container">
+                <div class="tree-root">
+                    <span class="tree-root-symbol">$</span> tree /home/caiofelix
                 </div>
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="#home">Início</a></li>
-                    <li><a href="#about">Sobre</a></li>
-                    <li><a href="#services">Serviços</a></li>
-                    <li><a href="#contact">Contato</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
 
-    <!-- Início -->
-    <section class="hero" id="home">
-        <div class="container">
-            <div class="hero-content">
-                <h1>Oi, eu sou o <span>Caio</span></h1>
-                <p>Pai, esposo, futuro docente e fã de música hardcore.</p>
-                <div class="hero-btns">
-                    <a href="#services" class="btn">Serviços</a>
-                    <a href="#contact" class="btn btn-outline">Contato</a>
+                <div class="tree-grid">
+                    <!-- Column 1: email, uece, media -->
+                    <div class="tree-column">
+                        <!-- Directory: email -->
+                        <div class="tree-dir">
+                            <div class="tree-dir-header">
+                                <span class="tree-branch">├── </span><span class="dir-name">email/</span>
+                            </div>
+                            <ul class="tree-files">
+                                <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">gmail</a></li>
+                                <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://outlook.live.com/" target="_blank" rel="noopener noreferrer">outlook</a></li>
+                                <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">└── </span><a href="https://email.uece.br/" target="_blank" rel="noopener noreferrer">uece webmail</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Directory: uece -->
+                        <div class="tree-dir">
+                            <div class="tree-dir-header">
+                                <span class="tree-branch">├── </span><span class="dir-name">uece/</span>
+                            </div>
+                            <ul class="tree-files">
+                                <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://ava.uece.br/" target="_blank" rel="noopener noreferrer">ava</a></li>
+                                <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://aluno.uece.br/" target="_blank" rel="noopener noreferrer">aluno</a></li>
+                                <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">└── </span><a href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer">calendar</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Directory: media -->
+                        <div class="tree-dir">
+                            <div class="tree-dir-header">
+                                <span class="tree-branch">└── </span><span class="dir-name">media/</span>
+                            </div>
+                            <ul class="tree-files">
+                                <li><span class="tree-pipe">&nbsp;&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://youtube.com/" target="_blank" rel="noopener noreferrer">youtube</a></li>
+                                <li><span class="tree-pipe">&nbsp;&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">spotify</a></li>
+                                <li><span class="tree-pipe">&nbsp;&nbsp;&nbsp; </span><span class="tree-branch">└── </span><a href="https://twitch.tv/" target="_blank" rel="noopener noreferrer">twitch</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: social, projetos, misc -->
+                    <div class="tree-column">
+                        <!-- Directory: social -->
+                        <div class="tree-dir">
+                            <div class="tree-dir-header">
+                                <span class="tree-branch">├── </span><span class="dir-name">social/</span>
+                            </div>
+                            <ul class="tree-files">
+                                <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">whatsapp</a></li>
+                                <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://reddit.com/" target="_blank" rel="noopener noreferrer">reddit</a></li>
+                                <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">└── </span><a href="https://discord.com/app" target="_blank" rel="noopener noreferrer">discord</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Directory: projetos -->
+                        <div class="tree-dir">
+                            <div class="tree-dir-header">
+                                <span class="tree-branch">├── </span><span class="dir-name">projetos/</span>
+                            </div>
+                            <ul class="tree-files">
+                                <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://github.com/" target="_blank" rel="noopener noreferrer">github</a></li>
+                                <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">yt studio</a></li>
+                                <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://excalidraw.com/" target="_blank" rel="noopener noreferrer">excalidraw</a></li>
+                                <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">└── </span><a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">colab</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Directory: misc -->
+                        <div class="tree-dir">
+                            <div class="tree-dir-header">
+                                <span class="tree-branch">└── </span><span class="dir-name">misc/</span>
+                            </div>
+                            <ul class="tree-files">
+                                <li><span class="tree-pipe">&nbsp;&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">gemini</a></li>
+                                <li><span class="tree-pipe">&nbsp;&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://www.chess.com/" target="_blank" rel="noopener noreferrer">chess.com</a></li>
+                                <li><span class="tree-pipe">&nbsp;&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://mega.nz/" target="_blank" rel="noopener noreferrer">mega</a></li>
+                                <li><span class="tree-pipe">&nbsp;&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://cobalt.tools/" target="_blank" rel="noopener noreferrer">cobalt</a></li>
+                                <li><span class="tree-pipe">&nbsp;&nbsp;&nbsp; </span><span class="tree-branch">└── </span><a href="https://monkeytype.com/" target="_blank" rel="noopener noreferrer">monkeytype</a></li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Sobre -->
-    <section class="section" id="about">
-        <div class="container">
-            <h2 class="section-title">Sobre Mim</h2>
-            <div class="about-content">
-                <div class="about-img">
-                    <img src="img/foto.jpg" alt="Caio Félix">
-                </div>
-                <div class="about-text">
-                    <h3>Desenvolvedor de Sistemas</h3>
-                    <p>Técnico em mecatrônica e informática, graduando em ciência da computação.</p>
-                    <p>Tenho vivência profissional em sistemas ERP com foco em bancos de dados, sistemas web e de automação de monitoramento de trânsito.</p>
-                    <div class="skills">
-                        <span class="skill">SQL Server</span>
-                        <span class="skill">PostgreSQL</span>
-                        <span class="skill">C# .NET</span>
-                        <span class="skill">Python</span>
-                        <span class="skill">PHP</span>
-                        <span class="skill">Docker</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <script>
+        // Respeita a preferência por menos movimento
+        const goldenVideo = document.getElementById('golden-video');
+        if (goldenVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            goldenVideo.removeAttribute('autoplay');
+            goldenVideo.pause();
+        }
 
-    <!-- Serviços -->
-    <section class="section" id="projects">
-        <div class="container">
-            <h2 class="section-title">Meus Serviços</h2>
-            <div class="projects-grid">
-                <!-- S1 -->
-                <div class="project-card animate">
-                    <div class="project-img">
-                        <img src="img/sysinfo_card.png" alt="Sistemas Web">
-                    </div>
-                    <div class="project-info">
-                        <h3>Desenvolvimento de Sistemas</h3>
-                        <p>Sistemas desktop e web com gerenciamento de hospedagem.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">PHP</span>
-                            <span class="tech-tag">.NET</span>
-                            <span class="tech-tag">APIs</span>
-                        </div>
-                        <!--<a href="#" class="btn">Ver Projeto</a>-->
-                    </div>
-                </div>
+        // Relógio e data
+        function updateDateTime() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const timeString = `${hours}:${minutes}:${seconds}`;
 
-                <!-- S2 -->
-                <div class="project-card animate">
-                    <div class="project-img">
-                        <img src="img/dashboard_card.png" alt="Dashboard">
-                    </div>
-                    <div class="project-info">
-                        <h3>Dashboard Analytics</h3>
-                        <p>Análise de dados com visualizações interativas e relatórios.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">SQL Server</span>
-                            <span class="tech-tag">PostgreSQL</span>
-                            <span class="tech-tag">PowerBI</span>
-                            <span class="tech-tag">Excel</span>
-                        </div>
-                        <!--<a href="#" class="btn">Ver Projeto</a>-->
-                    </div>
-                </div>
+            const dateString = now.toLocaleDateString('pt-BR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
 
-                <!-- S3 -->
-                <div class="project-card animate">
-                    <div class="project-img">
-                        <img src="img/sysauto_card.png" alt="Blog">
-                    </div>
-                    <div class="project-info">
-                        <h3>Automação</h3>
-                        <p>Sistemas de automação embarcados e integração entre sistemas.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Linux</span>
-                            <span class="tech-tag">Zabbix</span>
-                            <span class="tech-tag">Rest API</span>
-                            <span class="tech-tag">Processos ETL</span>
-                        </div>
-                        <!--<a href="#" class="btn">Ver Projeto</a>-->
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+            const element = document.getElementById('current-datetime');
+            if (element) {
+                element.textContent = `${dateString} - ${timeString}`;
+            }
+        }
 
-    <!-- Contato -->
-    <section class="section" id="contact">
-        <div class="container">
-            <h2 class="section-title">Contato</h2>
-            <div class="contact-container">
-                <div class="contact-info">
-                    <h3>Trabalhe comigo!</h3>
-                    <div class="contact-detail">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-text">
-                            <h4>Email</h4>
-                            <span>caiofelix <span style="background: var(--beige);">@</span> outlook <span style="background: var(--beige);">&nbsp;.&nbsp;</span> com</span>
-                        </div>
-                    </div>
-                    <div class="contact-detail">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="contact-text">
-                            <h4>Localização</h4>
-                            <p>Fortaleza-CE</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-form">
-                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeQpE7oCxSo1thagTwHcEvgX1YJbyTaHNCHoTyrkcgbtlGdrg/viewform?embedded=true" width="100%" height="100%" allowfullscreen="" frameborder="0">Carregando…</iframe>
-                </div>
-            </div>
-        </div>
-    </section>
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-about">
-                    <p>A mente salta dos trilhos - Paulo Leminski<p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-github"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://wa.me//5585981350539?text=Tenho%20interesse%20em%20requisitar%20um%20projeto."><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                    </div>
-                </div>
-                <div class="footer-links">
-                    <h4>Links Rápidos</h4>
-                    <ul>
-                        <li><a href="#home">Início</a></li>
-                        <li><a href="#about">Sobre</a></li>
-                        <li><a href="#services">Serviços</a></li>
-                        <li><a href="#contact">Contato</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2025 Caio Félix.</p>
-            </div>
-        </div>
-    </footer>
-    <script type="text/javascript" src="script.js"></script>
+        // Frases aleatórias (carregadas de quotes.json, com fallback para file://)
+        const FALLBACK_QUOTES = {
+            "Dead Fish": [
+                { "quote": "Não sou um bom jogador, não sei dizer frases feitas.", "song": "Você" },
+                { "quote": "Ilusão é questionar.", "song": "Sonho Médio" },
+                { "quote": "Seremos homens melhores onde estivermos.", "song": "Bem-vindo ao Clube" },
+                { "quote": "Mas que te traga paz, leveza e força pra continuar. A vida é mesmo estranha, nada é mais para sempre.", "song": "Canção para Amigos" },
+                { "quote": "Baby, você pode o que quiser, a vida é tua, e eu sei podia ser melhor.", "song": "Contra Todos" },
+                { "quote": "Passa o muro, passa a grade, passa a porta, passe a chave. Fique à vontade como sempre fez", "song": "O Melhor em Um" },
+                { "quote": "Você acha arriscado fazer a revolução, então deve aceitar o seu patrão.", "song": "Cidadão Padrão" },
+                { "quote": "Nem sempre as coisas mudam pra melhor.", "song": "Obrigação" },
+                { "quote": "Estes sapatos não me cabem mais. Ainda me lembro quando eram confortáveis.", "song": "O Melhor Exemplo do que Não Seguir" },
+                { "quote": "Vejo com os olhos que comprei.", "song": "Piada Liberal" },
+                { "quote": "Não há prestígio que passe do chão.", "song": "Por Não Ter o que Dizer" },
+                { "quote": "Um novo herói irá surgir, e se convencer, que será eterno quando a chuva cair", "song": "Rei de Açúcar" },
+                { "quote": "E é por isso que estou aqui, e com força me seguro em ti. Pois não sei de onde venho.", "song": "Reprogresso" }
+            ],
+            "Machete Bomb": [
+                { "quote": "Uma mente consciente engatilhada é um perigo", "song": "Tiro e Queda" },
+                { "quote": "Mas hoje eu sei bem porque é que a chuva vem", "song": "Nunca Mais" },
+                { "quote": "Na dúvida não seja muito obediente", "song": "Babilônia Suja" },
+                { "quote": "Eu posso ser mais um ser que protesta, ou só mais um vagabundo de bermuda na festa.", "song": "Futebol, Putaria, Carnaval e Protesto" }
+            ]
+        };
+
+        function normalizeQuotes(data) {
+            if (Array.isArray(data)) return data;
+            return Object.entries(data).flatMap(([artist, items]) =>
+                items.map(item => ({ ...item, artist }))
+            );
+        }
+
+        function renderRandomQuote(quotesPool) {
+            if (!quotesPool || quotesPool.length === 0) return;
+
+            let lastQuote = null;
+            try {
+                lastQuote = sessionStorage.getItem('last_quote');
+            } catch (_) {}
+
+            let candidates = quotesPool;
+            if (quotesPool.length > 1 && lastQuote) {
+                const filtered = quotesPool.filter(item => item.quote !== lastQuote);
+                if (filtered.length > 0) candidates = filtered;
+            }
+
+            const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+
+            try {
+                sessionStorage.setItem('last_quote', chosen.quote);
+            } catch (_) {}
+
+            const quoteBox = document.getElementById('random-quote');
+            const quoteText = document.getElementById('quote-text');
+            const quoteSong = document.getElementById('quote-song');
+            const quoteArtist = document.getElementById('quote-artist');
+
+            if (quoteBox && quoteText && quoteSong && quoteArtist) {
+                quoteText.textContent = `"${chosen.quote}"`;
+                quoteSong.textContent = `— ${chosen.song}`;
+                quoteArtist.textContent = chosen.artist;
+                quoteBox.classList.add('loaded');
+            }
+        }
+
+        async function loadRandomQuote() {
+            try {
+                const response = await fetch('quotes.json', { cache: 'no-cache' });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+                renderRandomQuote(normalizeQuotes(data));
+            } catch (_) {
+                renderRandomQuote(normalizeQuotes(FALLBACK_QUOTES));
+            }
+        }
+
+        loadRandomQuote();
+
+        const searchForm = document.getElementById('search-form');
+        const searchInput = document.getElementById('search-input');
+
+        // Validação de URL
+        function isValidUrl(string) {
+            const urlRegex = /^(https?:\/\/(?:www\.|(?!www))[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s]{2,}|www\.[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s]{2,}|https?:\/\/[a-zA-Z0-9]+\.[^\s]{2,}|[a-zA-Z0-9-]+\.[a-zA-Z]{2,}(?:\/[^\s]*)?)$/i;
+            return urlRegex.test(string);
+        }
+
+        // Submissão da pesquisa (abre sempre em nova aba)
+        searchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const query = searchInput.value.trim();
+            if (!query) return;
+
+            let targetUrl = '';
+            if (isValidUrl(query)) {
+                targetUrl = query;
+                if (!targetUrl.startsWith('http://') && !targetUrl.startsWith('https://')) {
+                    targetUrl = `https://${targetUrl}`;
+                }
+            } else {
+                targetUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+            }
+
+            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+            searchInput.value = '';
+        });
+
+        // Limpar pesquisa com tecla Escape
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                searchInput.value = '';
+            }
+        });
+
+        // Digitar em qualquer lugar da tela foca automaticamente na search box
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.altKey || e.metaKey) return;
+            if (document.activeElement !== searchInput && e.key.length === 1) {
+                searchInput.focus();
+            }
+        });
+    </script>
 </body>
+
 </html>
