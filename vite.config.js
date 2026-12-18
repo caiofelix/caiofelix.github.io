@@ -32,6 +32,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         cube: resolve(import.meta.dirname, 'cube/index.html'),
+        musica: resolve(import.meta.dirname, 'musica/index.html'),
       },
       output: {
         manualChunks(id) {
