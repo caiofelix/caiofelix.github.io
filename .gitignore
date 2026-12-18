@@ -1,6 +1,5 @@
 node_modules/
 dist/
 zig/.zig-cache/
-zig/zig-out;
+zig/zig-out/
 public/cube/cube.wasm
-
