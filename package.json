@@ -1,0 +1,21 @@
+{
+  "name": "cfelix-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Caio Félix personal startpage and Zig 64-bit/128-bit Cube Engine (WASM + Three.js)",
+  "scripts": {
+    "wasm": "zig build wasm --build-file zig/build.zig",
+    "test:zig": "zig build test --build-file zig/build.zig",
+    "dev": "vite",
+    "build": "npm run wasm && vite build",
+    "preview": "vite preview --port 8080"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0",
+    "vite-plugin-html-minifier": "^1.0.5"
+  }
+}

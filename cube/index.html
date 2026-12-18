@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zig Bitboard Cube Engine — 2x2 (64-bit) &amp; 3x3 (128-bit)</title>
+  <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/fira-code-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/cube/cube.wasm" as="fetch" type="application/wasm" crossorigin />
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Top Center 2x2 / 3x3 Mode Toggle -->
+  <div id="mode-switcher" class="panel">
+    <button id="mode-2x2" class="mode-btn active">2x2 &bull; 64-Bit</button>
+    <button id="mode-3x3" class="mode-btn">3x3 &bull; 128-Bit</button>
+  </div>
+
+  <!-- Left HUD: Live Register Inspector -->
+  <aside id="left-hud" class="panel">
+    <div class="brand">
+      <h1 id="engine-title">Zig 64-Bit 2x2 Engine</h1>
+      <span id="status-badge" class="badge">Loading WASM...</span>
+    </div>
+
+    <div class="reg-box">
+      <div class="reg-label">
+        <span>Corners Register (`u64`)</span>
+        <span>8 &times; 8-bit</span>
+      </div>
+      <div id="corners-hex" class="reg-hex">0x0706_0504_0302_0100</div>
+    </div>
+
+    <div class="legend">
+      <span><span class="bit-pad">000</span>=pad</span>
+      <span><span class="bit-twist">00</span>=twist(0..2)</span>
+      <span><span class="bit-id">000</span>=id(0..7)</span>
+    </div>
+
+    <div id="corner-grid" class="byte-grid"></div>
+
+    <!-- 3x3 Edges Register Section -->
+    <div id="edges-section" style="display:none; flex-direction:column; gap:8px;">
+      <div class="reg-box">
+        <div class="reg-label">
+          <span>Edges Register (`u64`)</span>
+          <span>12 &times; 5-bit + 4 pad</span>
+        </div>
+        <div id="edges-hex" class="reg-hex">0x05A5_1872_6A0A_9420</div>
+      </div>
+      <div class="legend">
+        <span><span class="bit-twist">0</span>=flip(XOR)</span>
+        <span><span class="bit-id">0000</span>=edge id(0..11)</span>
+      </div>
+      <div id="edge-grid" class="edge-grid"></div>
+    </div>
+  </aside>
+
+  <!-- Right HUD -->
+  <aside id="right-hud" class="panel">
+    <div>
+      <div class="section-title">Quick Actions</div>
+      <div class="btn-row">
+        <button id="btn-scramble">Scramble</button>
+        <button id="btn-reset">Reset</button>
+        <button id="btn-paint-toggle">Paint Cube</button>
+      </div>
+    </div>
+
+    <div id="paint-panel">
+      <div class="section-title" style="color: var(--accent); margin: 0;">
+        Click 3D Stickers to Match Your Cube
+      </div>
+      <div id="swatches" class="swatches"></div>
+      <div class="btn-row">
+        <button id="btn-apply-paint" class="primary">Validate &amp; Load into Zig</button>
+        <button id="btn-cancel-paint">Cancel</button>
+      </div>
+    </div>
+
+    <div>
+      <div id="solver-header" class="section-title">Meet-in-the-Middle Solver (WASM)</div>
+      <div id="solver-box">
+        <button id="btn-solve" class="primary">Solve Optimal (&le; 11 Moves)</button>
+        <div class="stats-row">
+          <span id="stat-visited">Visited: —</span>
+          <span id="stat-time">Time: —</span>
+        </div>
+        <div id="solution-chips" class="move-chips">
+          <span style="font-size:0.75rem;color:var(--text-muted);">Scramble or turn faces, then click Solve.</span>
+        </div>
+        <div class="btn-row">
+          <button id="btn-step-back" disabled>&larr; Prev</button>
+          <button id="btn-play-pause" disabled>Play</button>
+          <button id="btn-step-fwd" disabled>Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">Face Turns (SWAR Bitwise Moves)</div>
+      <div id="moves-grid" class="moves-grid"></div>
+    </div>
+
+    <div class="slider-row">
+      <span>Turn Speed</span>
+      <input id="speed-slider" type="range" min="70" max="600" value="210" />
+      <span id="speed-val" style="font-family:var(--mono);width:46px;text-align:right;">210ms</span>
+    </div>
+  </aside>
+
+  <div id="bottom-hint">
+    Drag to orbit &bull; Keys: <kbd>U</kbd> <kbd>D</kbd> <kbd>R</kbd> <kbd>L</kbd> <kbd>F</kbd> <kbd>B</kbd> (<kbd>Shift</kbd> = Prime <kbd>'</kbd>) &bull; <kbd>Space</kbd> Solve
+  </div>
+
+  <div id="toast"></div>
+
+  <script type="module" src="/cube/main.js"></script>
+</body>
+</html>

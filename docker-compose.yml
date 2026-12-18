@@ -1,0 +1,12 @@
+services:
+  cfelix-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cfelix-web:latest
+    container_name: cfelix-web
+    restart: unless-stopped
+    ports:
+      # Binds to 127.0.0.1:8080 by default so local testing works at http://localhost:8080
+      # and VPS host Nginx can reverse-proxy to http://127.0.0.1:8080 securely.
+      - "${BIND_ADDR:-127.0.0.1}:${PORT:-8080}:80"

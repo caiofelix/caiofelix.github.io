@@ -4,16 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Página inicial de Caio Félix">
-    <meta name="theme-color" content="#181216">
     <title>Caio Félix</title>
 
     <!-- Favicons -->
-    <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
-    <link rel="shortcut icon" href="favicon/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
-    <link rel="manifest" href="favicon/site.webmanifest" />
+    <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
 
     <!-- Local Fonts Preload -->
     <link rel="preload" href="fonts/fira-code-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,15 +23,24 @@
 
 <body>
     <main class="container">
-        <!-- Left Container: Golden Boy GIF + Datetime + Random Quote -->
+        <!-- Left Container: Golden Boy Loop + Datetime + Random Quote -->
         <section class="left-container">
             <div class="gif">
-                <video id="golden-video" width="426" height="240" autoplay loop muted playsinline preload="auto" aria-label="Golden Boy mastering C++">
-                    <source src="golden.webm" type="video/webm">
-                    <source src="golden.mp4" type="video/mp4">
+                <video
+                    width="426"
+                    height="240"
+                    poster="/media/cat-poster.webp"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    aria-label="Golden Boy mastering C++"
+                >
+                    <source src="/media/cat.webm" type="video/webm" />
+                    <source src="/media/cat.mp4" type="video/mp4" />
                 </video>
             </div>
-            <div id="current-datetime"></div>
+            <div id="current-datetime" aria-live="polite"></div>
             <blockquote id="random-quote" class="quote-box" aria-live="polite">
                 <p id="quote-text" class="quote-text"></p>
                 <footer class="quote-meta">
@@ -130,6 +137,7 @@
                             </div>
                             <ul class="tree-files">
                                 <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://github.com/" target="_blank" rel="noopener noreferrer">github</a></li>
+                                <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="/cube/" target="_blank" rel="noopener noreferrer">cube</a></li>
                                 <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">yt studio</a></li>
                                 <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">├── </span><a href="https://excalidraw.com/" target="_blank" rel="noopener noreferrer">excalidraw</a></li>
                                 <li><span class="tree-pipe">│&nbsp;&nbsp; </span><span class="tree-branch">└── </span><a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">colab</a></li>
@@ -155,159 +163,7 @@
         </section>
     </main>
 
-    <script>
-        // Respeita a preferência por menos movimento
-        const goldenVideo = document.getElementById('golden-video');
-        if (goldenVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            goldenVideo.removeAttribute('autoplay');
-            goldenVideo.pause();
-        }
-
-        // Relógio e data
-        function updateDateTime() {
-            const now = new Date();
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
-            const timeString = `${hours}:${minutes}:${seconds}`;
-
-            const dateString = now.toLocaleDateString('pt-BR', {
-                day: '2-digit',
-                month: '2-digit',
-                year: 'numeric'
-            });
-
-            const element = document.getElementById('current-datetime');
-            if (element) {
-                element.textContent = `${dateString} - ${timeString}`;
-            }
-        }
-
-        setInterval(updateDateTime, 1000);
-        updateDateTime();
-
-        // Frases aleatórias (carregadas de quotes.json, com fallback para file://)
-        const FALLBACK_QUOTES = {
-            "Dead Fish": [
-                { "quote": "Não sou um bom jogador, não sei dizer frases feitas.", "song": "Você" },
-                { "quote": "Ilusão é questionar.", "song": "Sonho Médio" },
-                { "quote": "Seremos homens melhores onde estivermos.", "song": "Bem-vindo ao Clube" },
-                { "quote": "Mas que te traga paz, leveza e força pra continuar. A vida é mesmo estranha, nada é mais para sempre.", "song": "Canção para Amigos" },
-                { "quote": "Baby, você pode o que quiser, a vida é tua, e eu sei podia ser melhor.", "song": "Contra Todos" },
-                { "quote": "Passa o muro, passa a grade, passa a porta, passe a chave. Fique à vontade como sempre fez", "song": "O Melhor em Um" },
-                { "quote": "Você acha arriscado fazer a revolução, então deve aceitar o seu patrão.", "song": "Cidadão Padrão" },
-                { "quote": "Nem sempre as coisas mudam pra melhor.", "song": "Obrigação" },
-                { "quote": "Estes sapatos não me cabem mais. Ainda me lembro quando eram confortáveis.", "song": "O Melhor Exemplo do que Não Seguir" },
-                { "quote": "Vejo com os olhos que comprei.", "song": "Piada Liberal" },
-                { "quote": "Não há prestígio que passe do chão.", "song": "Por Não Ter o que Dizer" },
-                { "quote": "Um novo herói irá surgir, e se convencer, que será eterno quando a chuva cair", "song": "Rei de Açúcar" },
-                { "quote": "E é por isso que estou aqui, e com força me seguro em ti. Pois não sei de onde venho.", "song": "Reprogresso" }
-            ],
-            "Machete Bomb": [
-                { "quote": "Uma mente consciente engatilhada é um perigo", "song": "Tiro e Queda" },
-                { "quote": "Mas hoje eu sei bem porque é que a chuva vem", "song": "Nunca Mais" },
-                { "quote": "Na dúvida não seja muito obediente", "song": "Babilônia Suja" },
-                { "quote": "Eu posso ser mais um ser que protesta, ou só mais um vagabundo de bermuda na festa.", "song": "Futebol, Putaria, Carnaval e Protesto" }
-            ]
-        };
-
-        function normalizeQuotes(data) {
-            if (Array.isArray(data)) return data;
-            return Object.entries(data).flatMap(([artist, items]) =>
-                items.map(item => ({ ...item, artist }))
-            );
-        }
-
-        function renderRandomQuote(quotesPool) {
-            if (!quotesPool || quotesPool.length === 0) return;
-
-            let lastQuote = null;
-            try {
-                lastQuote = sessionStorage.getItem('last_quote');
-            } catch (_) {}
-
-            let candidates = quotesPool;
-            if (quotesPool.length > 1 && lastQuote) {
-                const filtered = quotesPool.filter(item => item.quote !== lastQuote);
-                if (filtered.length > 0) candidates = filtered;
-            }
-
-            const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-
-            try {
-                sessionStorage.setItem('last_quote', chosen.quote);
-            } catch (_) {}
-
-            const quoteBox = document.getElementById('random-quote');
-            const quoteText = document.getElementById('quote-text');
-            const quoteSong = document.getElementById('quote-song');
-            const quoteArtist = document.getElementById('quote-artist');
-
-            if (quoteBox && quoteText && quoteSong && quoteArtist) {
-                quoteText.textContent = `"${chosen.quote}"`;
-                quoteSong.textContent = `— ${chosen.song}`;
-                quoteArtist.textContent = chosen.artist;
-                quoteBox.classList.add('loaded');
-            }
-        }
-
-        async function loadRandomQuote() {
-            try {
-                const response = await fetch('quotes.json', { cache: 'no-cache' });
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                const data = await response.json();
-                renderRandomQuote(normalizeQuotes(data));
-            } catch (_) {
-                renderRandomQuote(normalizeQuotes(FALLBACK_QUOTES));
-            }
-        }
-
-        loadRandomQuote();
-
-        const searchForm = document.getElementById('search-form');
-        const searchInput = document.getElementById('search-input');
-
-        // Validação de URL
-        function isValidUrl(string) {
-            const urlRegex = /^(https?:\/\/(?:www\.|(?!www))[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s]{2,}|www\.[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s]{2,}|https?:\/\/[a-zA-Z0-9]+\.[^\s]{2,}|[a-zA-Z0-9-]+\.[a-zA-Z]{2,}(?:\/[^\s]*)?)$/i;
-            return urlRegex.test(string);
-        }
-
-        // Submissão da pesquisa (abre sempre em nova aba)
-        searchForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const query = searchInput.value.trim();
-            if (!query) return;
-
-            let targetUrl = '';
-            if (isValidUrl(query)) {
-                targetUrl = query;
-                if (!targetUrl.startsWith('http://') && !targetUrl.startsWith('https://')) {
-                    targetUrl = `https://${targetUrl}`;
-                }
-            } else {
-                targetUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
-            }
-
-            window.open(targetUrl, '_blank', 'noopener,noreferrer');
-            searchInput.value = '';
-        });
-
-        // Limpar pesquisa com tecla Escape
-        searchInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                searchInput.value = '';
-            }
-        });
-
-        // Digitar em qualquer lugar da tela foca automaticamente na search box
-        document.addEventListener('keydown', (e) => {
-            if (e.ctrlKey || e.altKey || e.metaKey) return;
-            if (document.activeElement !== searchInput && e.key.length === 1) {
-                searchInput.focus();
-            }
-        });
-    </script>
+    <script type="module" src="/src/main.js"></script>
 </body>
 
 </html>
