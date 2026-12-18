@@ -28,7 +28,10 @@
         <!-- Left Container: Golden Boy GIF + Datetime + Random Quote -->
         <section class="left-container">
             <div class="gif">
-                <img src="cat.gif" alt="Golden Boy mastering C++" />
+                <video id="cat-video" width="426" height="240" autoplay loop muted playsinline preload="auto" aria-label="Golden Boy mastering C++">
+                    <source src="cat.webm" type="video/webm">
+                    <source src="cat.mp4" type="video/mp4">
+                </video>
             </div>
             <div id="current-datetime"></div>
             <blockquote id="random-quote" class="quote-box" aria-live="polite">
@@ -153,6 +156,13 @@
     </main>
 
     <script>
+        // Respeita a preferência por menos movimento
+        const catVideo = document.getElementById('cat-video');
+        if (catVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            catVideo.removeAttribute('autoplay');
+            catVideo.pause();
+        }
+
         // Relógio e data
         function updateDateTime() {
             const now = new Date();
