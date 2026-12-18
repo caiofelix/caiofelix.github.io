@@ -1,0 +1,11 @@
+{
+  "projects": [
+    {
+      "name": "cube",
+      "repo": "caiofelix/zig-cube",
+      "version": "v1.0.0",
+      "asset": "cube-dist.zip",
+      "path": "cube"
+    }
+  ]
+}

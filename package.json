@@ -3,14 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Caio Félix personal startpage and Zig 64-bit/128-bit Cube Engine (WASM + Three.js)",
+  "description": "Caio Félix personal site — startpage, escritos, música e projetos",
   "scripts": {
-    "wasm": "zig build wasm --build-file zig/build.zig",
-    "test:zig": "zig build test --build-file zig/build.zig",
     "dev": "npm run blog && vite",
-    "build": "npm run blog && npm run wasm && vite build",
+    "build": "npm run blog && vite build && node scripts/fetch-projects.mjs",
     "preview": "vite preview --port 8080",
-    "blog": "node scripts/build-blog.mjs"
+    "blog": "node scripts/build-blog.mjs",
+    "projects": "node scripts/fetch-projects.mjs"
   },
   "dependencies": {
     "three": "^0.170.0"

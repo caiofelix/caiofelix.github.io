@@ -44,15 +44,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
-        cube: resolve(import.meta.dirname, 'cube/index.html'),
         musica: resolve(import.meta.dirname, 'musica/index.html'),
         escritos: resolve(import.meta.dirname, 'escritos/index.html'),
         ...postInputs,
-      },
-      output: {
-        manualChunks(id) {
-          if (id.includes('node_modules/three')) return 'three';
-        },
       },
     },
   },
