@@ -1,13 +1,19 @@
 name: Build and deploy to Pages
 on:
-  push: { branches: [master] }
+  push:
+    branches: [master]
+    paths-ignore: ['**.md', 'docs/**', 'deploy/**', 'Dockerfile', 'docker-compose.yml']
   pull_request:
+    paths-ignore: ['**.md', 'docs/**', 'deploy/**', 'Dockerfile', 'docker-compose.yml']
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: pages, cancel-in-progress: false }
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: mlugg/setup-zig@v2
@@ -24,6 +30,7 @@ jobs:
     if: github.ref == 'refs/heads/master'
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions: { pages: write, id-token: write }
     environment:
       name: github-pages
