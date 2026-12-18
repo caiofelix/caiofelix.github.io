@@ -3,3 +3,8 @@ dist/
 zig/.zig-cache/
 zig/zig-out/
 public/cube/cube.wasm
+
+# Páginas geradas pelo blog (scripts/build-blog.mjs)
+escritos/index.html
+escritos/*/index.html
+public/escritos/

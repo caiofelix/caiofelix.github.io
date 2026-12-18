@@ -1,27 +1,44 @@
 import './style.css';
 import quotesData from './quotes.json';
 
-// Relógio e data
+// Relógio e data, no estilo do `date` do Unix: sex 18 dez 2026 16:40 -03
+const dateTimeFormat = new Intl.DateTimeFormat('pt-BR', {
+  weekday: 'short',
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+  timeZoneName: 'shortOffset',
+});
+
 function updateDateTime() {
   const now = new Date();
-  const hours = String(now.getHours()).padStart(2, '0');
-  const minutes = String(now.getMinutes()).padStart(2, '0');
-  const seconds = String(now.getSeconds()).padStart(2, '0');
-  const timeString = `${hours}:${minutes}:${seconds}`;
-
-  const dateString = now.toLocaleDateString('pt-BR', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-  });
+  const parts = Object.fromEntries(
+    dateTimeFormat.formatToParts(now).map(({ type, value }) => [type, value]),
+  );
+  // pt-BR abrevia com ponto ("sex.", "dez."); o `date` não.
+  const weekday = parts.weekday.replace('.', '');
+  const month = parts.month.replace('.', '');
+  // shortOffset vem como "GMT-3"; queremos "-03".
+  const offset = parts.timeZoneName
+    .replace('GMT', '')
+    .replace(/([+-])(\d)(?::(\d{2}))?$/, (_, sign, hours, minutes) =>
+      `${sign}${hours.padStart(2, '0')}${minutes && minutes !== '00' ? `:${minutes}` : ''}`,
+    );
 
   const element = document.getElementById('current-datetime');
   if (element) {
-    element.textContent = `${dateString} - ${timeString}`;
+    element.textContent =
+      `${weekday} ${parts.day} ${month} ${parts.year} ` +
+      `${parts.hour}:${parts.minute} ${offset}`;
   }
+
+  // Atualiza na virada do minuto, sem precisar de segundos.
+  setTimeout(updateDateTime, 60_000 - (now.getSeconds() * 1000 + now.getMilliseconds()));
 }
 
-setInterval(updateDateTime, 1000);
 updateDateTime();
 
 // Frases aleatórias (importadas diretamente de src/quotes.json em tempo de build)
