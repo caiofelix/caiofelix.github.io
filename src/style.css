@@ -109,7 +109,7 @@ body {
   width: 100%;
 }
 
-/* Left Column: Golden Boy GIF + Clock */
+/* Left Column: random art loop + Clock */
 .left-container {
   grid-area: left;
   display: flex;
@@ -128,11 +128,14 @@ body {
 
 .gif img,
 .gif video {
-  max-width: 100%;
-  height: auto;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 6px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(177, 16, 49, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
   display: block;
+  background: #000;
 }
 
 #current-datetime {

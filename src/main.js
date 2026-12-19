@@ -128,3 +128,33 @@ document.addEventListener('keydown', (e) => {
     searchInput.focus();
   }
 });
+
+// Arte aleatória: um loop por visita, como as citações.
+// Arquivos em public/media/art/ (720x540, webm + mp4 + poster).
+const ART = [
+  'golden',
+  'bebop-ed',
+  'bebop-ed-upside',
+  'gits-typing',
+  'gits-hands',
+  'lain-desk',
+  'lain-room',
+  'eva-magi',
+  'akira-interface',
+  'akira-panel',
+];
+
+function renderRandomArt() {
+  const video = document.getElementById('art-video');
+  if (!video) return;
+  const pick = ART[Math.floor(Math.random() * ART.length)];
+  if (pick === 'golden') return; // já é o padrão do HTML
+  video.poster = `/media/art/${pick}-poster.webp`;
+  video.innerHTML =
+    `<source src="/media/art/${pick}.webm" type="video/webm" />` +
+    `<source src="/media/art/${pick}.mp4" type="video/mp4" />`;
+  video.load();
+  video.play().catch(() => {});
+}
+
+renderRandomArt();
