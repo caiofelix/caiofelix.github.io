@@ -148,9 +148,17 @@ function renderRandomArt() {
   const video = document.getElementById('art-video');
   if (!video) return;
   const pick = ART[Math.floor(Math.random() * ART.length)];
+  // Poster como fundo do quadro + fade-in quando o loop estiver pronto:
+  // sem retângulo preto e sem flash do Golden Boy antes da troca.
+  const frame = video.parentElement;
+  const poster = pick === 'golden'
+    ? '/media/cat-poster.webp'
+    : `/media/art/${pick}-poster.webp`;
+  frame.style.backgroundImage = `url(${poster})`;
+  video.addEventListener('canplay', () => video.classList.add('loaded'), { once: true });
   if (pick === 'golden') return; // já é o padrão do HTML
   video.setAttribute('aria-label', pick.replaceAll('-', ' '));
-  video.poster = `/media/art/${pick}-poster.webp`;
+  video.poster = poster;
   video.innerHTML =
     `<source src="/media/art/${pick}.webm" type="video/webm" />` +
     `<source src="/media/art/${pick}.mp4" type="video/mp4" />`;
