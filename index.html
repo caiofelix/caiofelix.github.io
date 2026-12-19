@@ -38,6 +38,32 @@
                     <source src="/media/cat.webm" type="video/webm" />
                     <source src="/media/cat.mp4" type="video/mp4" />
                 </video>
+                <script>
+                  // Arte aleatória, escolhida já no parse pra não piscar:
+                  // poster como fundo do quadro, loop entra com fade.
+                  (function () {
+                    var ART = ['golden', 'bebop-ed', 'bebop-ed-upside', 'gits-typing',
+                      'gits-hands', 'lain-desk', 'lain-room', 'eva-magi',
+                      'akira-interface', 'akira-panel'];
+                    var pick = ART[Math.floor(Math.random() * ART.length)];
+                    var video = document.getElementById('art-video');
+                    var poster = pick === 'golden'
+                      ? '/media/cat-poster.webp'
+                      : '/media/art/' + pick + '-poster.webp';
+                    video.parentElement.style.backgroundImage = 'url(' + poster + ')';
+                    video.addEventListener('canplay', function () {
+                      video.classList.add('loaded');
+                    }, { once: true });
+                    if (pick !== 'golden') {
+                      video.setAttribute('aria-label', pick.replaceAll('-', ' '));
+                      video.poster = poster;
+                      video.innerHTML =
+                        '<source src="/media/art/' + pick + '.webm" type="video/webm" />' +
+                        '<source src="/media/art/' + pick + '.mp4" type="video/mp4" />';
+                      video.load();
+                    }
+                  })();
+                </script>
             </div>
             <div id="current-datetime" aria-live="polite"></div>
             <blockquote id="random-quote" class="quote-box" aria-live="polite">
