@@ -149,6 +149,7 @@ function renderRandomArt() {
   if (!video) return;
   const pick = ART[Math.floor(Math.random() * ART.length)];
   if (pick === 'golden') return; // já é o padrão do HTML
+  video.setAttribute('aria-label', pick.replaceAll('-', ' '));
   video.poster = `/media/art/${pick}-poster.webp`;
   video.innerHTML =
     `<source src="/media/art/${pick}.webm" type="video/webm" />` +
