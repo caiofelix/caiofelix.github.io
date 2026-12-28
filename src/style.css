@@ -64,17 +64,17 @@
 }
 
 :root {
-  /* Dark wine/plum background harmonized with Golden Boy desk shadows and Favicon cube */
-  --color-bg: #181216;
-  --color-bg-card: rgba(30, 20, 26, 0.6);
-  --color-fg: #efe5d5;          /* Warm paper cream from Golden Boy keyboard */
-  --color-fg-muted: #bdaaa4;    /* Muted warm beige */
-  --color-tree: #7c6273;        /* Tree branch lines in muted plum/mauve */
-  --color-link: #a8949f;        /* Soft dusty mauve */
-  --color-link-visited: #85727e;/* Subtly darker mauve */
-  --color-link-hover: #e63956;  /* Favicon crimson / wine red */
-  --color-accent: #b11031;      /* Favicon base red */
-  --color-cursor: #e63956;      /* Blinking cursor */
+  /* Invente Alguma Coisa (LeYa BR cover), inverted: blackshy / whiteshy / redshy */
+  --color-bg: #161414;          /* blackshy */
+  --color-bg-card: rgba(244, 241, 234, 0.05);
+  --color-fg: #f4f1ea;          /* whiteshy */
+  --color-fg-muted: #a8a29a;    /* grayscale brain, mid-tone */
+  --color-tree: #6e6862;        /* tree branches in cover gray */
+  --color-link: #cfc9bd;        /* whiteshy, dimmed */
+  --color-link-visited: #8f897f;
+  --color-link-hover: #e63956;  /* redshy, brightened for dark bg */
+  --color-accent: #b11031;      /* redshy / favicon red */
+  --color-cursor: #e63956;
 }
 
 *,
